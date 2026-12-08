@@ -12,12 +12,12 @@
     }:
     {
       boot = {
-
         plymouth = {
           enable = true;
         };
         kernelPackages = pkgs.linuxPackages_latest;
         # kernelPackages = pkgs.linuxKernel.packages.linux_6_18;
+        extraModulePackages = [ config.boot.kernelPackages.evdi ];
         consoleLogLevel = 3;
         initrd.kernelModules = [
           "ideapad_laptop"
@@ -37,6 +37,11 @@
           "i915.force_probe=46a3"
           "i915.enable_psr=0"
           "i915.enable_fbc=0"
+
+          "video=HDMI-1:1920x1080@60"
+        ];
+        kernelModules = [
+          "evdi"
         ];
 
         # GRUB bootloader

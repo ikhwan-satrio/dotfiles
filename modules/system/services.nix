@@ -53,6 +53,7 @@
           enable = true;
           videoDrivers = [
             "modesetting"
+            "displaylink"
           ];
 
           xkb = {
@@ -66,7 +67,16 @@
         };
 
         # Desktop services
-        printing.enable = true;
+
+        avahi = {
+          enable = true;
+          nssmdns4 = true;
+          openFirewall = true;
+        };
+        printing = {
+          enable = true;
+          drivers = with pkgs; [ hplip ];
+        };
         udisks2.enable = true;
         gvfs.enable = true;
         flatpak.enable = true;
@@ -83,6 +93,20 @@
           alsa.support32Bit = true;
           pulse.enable = true;
           wireplumber.enable = true;
+        };
+      };
+      systemd.services.displaylink-server = {
+        enable = true;
+        requires = [ "systemd-udevd.service" ];
+        after = [ "systemd-udevd.service" ];
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          Type = "simple";
+          ExecStart = "${pkgs.displaylink}/bin/DisplayLinkManager";
+          User = "root";
+          Group = "root";
+          Restart = "always";
+          RestartSec = 5;
         };
       };
 

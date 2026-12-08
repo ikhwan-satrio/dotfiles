@@ -48,11 +48,14 @@
     yaziPlugins.omni-trash
 
     # Apps
-    beeper
-    beekeeper-studio
+    rpcs3
+    onlyoffice-desktopeditors
+    pcsx2
+    zapzap
+    dbvisualizer
     easyeffects
     gimp
-    kitty
+    ghostty
     swappy
     mpv
     telegram-desktop
@@ -78,9 +81,10 @@
 
   # === ENV ===
   home.sessionVariables = {
-    BROWSER = "vivaldi";
+    BROWSER = "firefox";
     EDITOR = "nvim";
     VISUAL = "nvim";
+    TERMINAL = "ghostty";
     STEEL_HOME = "$HOME/.steel";
   };
 

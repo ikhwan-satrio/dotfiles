@@ -10,12 +10,21 @@
     }:
     {
       programs = {
-        niri.enable = false;
 
+        wireshark = {
+          enable = true;
+        };
+
+        niri = {
+          enable = true;
+        };
         sway = {
           enable = true;
+          package = pkgs.swayfx;
           extraPackages = lib.mkForce [ ];
         };
+
+        virt-manager.enable = true;
         xwayland = {
           enable = true;
         };

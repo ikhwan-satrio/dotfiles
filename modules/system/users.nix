@@ -20,7 +20,9 @@
           "podman"
           "adbusers"
           "dialout"
+          "wireshark"
 
+          "libvirtd"
           "video" # Hardware video acceleration
           "render" # GPU rendering access
         ];

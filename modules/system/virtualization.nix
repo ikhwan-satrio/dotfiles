@@ -10,8 +10,24 @@
     }:
     {
       virtualisation = {
-        containers.enable = true;
-        waydroid.enable = false;
+        spiceUSBRedirection.enable = true;
+        containers = {
+          enable = true;
+          registries.settings = {
+            unqualified-search-registries = [ "docker.io" ];
+          };
+        };
+        libvirtd = {
+          enable = true;
+          qemu = {
+            package = pkgs.qemu_kvm;
+            runAsRoot = true;
+          };
+        };
+        waydroid = {
+          enable = true;
+          package = pkgs.waydroid-nftables;
+        };
         podman = {
           enable = true;
           dockerSocket.enable = true;

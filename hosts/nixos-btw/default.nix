@@ -5,7 +5,7 @@ in
 {
   flake.nixosConfigurations.nixos-btw = inputs.nixpkgs.lib.nixosSystem {
     inherit system;
-    specialArgs = { inherit inputs system; };
+    specialArgs = { inherit self inputs system; };
     modules = [
       self.nixosModules.base
       /etc/nixos/hardware-configuration.nix

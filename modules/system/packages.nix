@@ -12,6 +12,15 @@
         enable = true;
       };
 
+      programs.nix-ld.libraries = with pkgs; [
+        libayatana-appindicator
+        glib-networking
+        gnutls
+        zlib
+        stdenv.cc.cc
+        xz
+      ];
+
       fonts.packages = with pkgs; [
         noto-fonts-cjk-sans
         nerd-fonts.fira-code
@@ -20,9 +29,10 @@
 
       environment.systemPackages = with pkgs; [
         # Development tools
-        displaylink
-        arandr
-        autorandr
+        openjdk25
+        system-config-printer
+        comma
+        inputs.secret-wan.packages.${pkgs.stdenv.hostPlatform.system}.default
         nh
         nvd
         arduino-cli
@@ -46,7 +56,7 @@
         go
         steel
         flatpak-builder
-        (rust-bin.stable.latest.default.override {
+        (rust-bin.nightly.latest.default.override {
           extensions = [
             "rust-src"
             "rust-analyzer"
@@ -64,6 +74,10 @@
         podman-desktop
 
         # Desktop support
+        swayfx
+        displaylink
+        arandr
+        autorandr
         grim
         slurp
         fuzzel
@@ -111,7 +125,6 @@
         glib
         imagemagick
         ghostscript
-        tectonic
         mermaid-cli
         ripgrep
         fd

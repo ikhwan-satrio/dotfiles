@@ -1,4 +1,10 @@
-{ inputs,config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   wayland.windowManager.hyprland = {
@@ -26,8 +32,8 @@
         "XDG_CURRENT_DESKTOP,Hyprland"
         "XDG_SESSION_TYPE,wayland"
         "XDG_SESSION_DESKTOP,Hyprland"
-        "TERMINAL,kitty"
-        "TERMINAL_COMMAND,kitty"
+        "TERMINAL,ghostty"
+        "TERMINAL_COMMAND,ghostty"
       ];
 
       # General settings
@@ -102,9 +108,9 @@
         "SUPER, TAB, gloview:toggle"
 
         # Application launchers
-        "SUPER,Return,exec,kitty"
-        "SUPER,B,exec,zen"
-        "SUPER,E,exec,kitty --title yazi -e yazi"
+        "SUPER,Return,exec,ghostty"
+        "SUPER,B,exec,firefox"
+        "SUPER,E,exec,ghostty --title=yazi -e yazi"
 
         # Window management
         "SUPER,Q,closewindow"
@@ -225,9 +231,9 @@
         "wl-paste --type text --watch cliphist store"
         "wl-paste --type image --watch cliphist store"
         "noctalia -d"
-        "gsettings set org.gnome.desktop.default-applications.terminal exec 'kitty'"
+        "gsettings set org.gnome.desktop.default-applications.terminal exec 'ghostty'"
         "gsettings set org.gnome.desktop.default-applications.terminal exec-arg ''"
-        "kwriteconfig5 --file kdeglobals --group General --key TerminalApplication kitty"
+        "kwriteconfig5 --file kdeglobals --group General --key TerminalApplication ghostty"
         "hyprctl setcursor Bibata-Modern-Ice 24"
         "gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'"
         "gsettings set org.gnome.desktop.interface cursor-size 24"

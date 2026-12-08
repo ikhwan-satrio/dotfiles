@@ -1,7 +1,7 @@
 { config, ... }:
 
 let
-  terminal = "kitty.desktop";
+  terminal = "ghostty.desktop";
   browser = "firefox.desktop";
   filepicker = "yazi.desktop";
   editor = "neovim.desktop";
@@ -36,7 +36,7 @@ in
         "text/x-shellscript" = editor;
         "application/javascript" = editor;
         "application/json" = editor;
-        # Web browser - Zen Browser
+        # Web browser - Firefox
         "text/html" = browser;
         "x-scheme-handler/http" = browser;
         "x-scheme-handler/https" = browser;

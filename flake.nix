@@ -21,6 +21,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    amane.url = "github:MystiaFin/amane";
+    secret-wan.url = "github:ikhwan-satrio/secret-wan";
     zapfast.url = "github:crmne/zapfast";
     opencode.url = "github:GutMutCode/opencode-nix";
     import-tree.url = "github:vic/import-tree";
