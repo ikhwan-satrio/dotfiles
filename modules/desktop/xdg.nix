@@ -38,6 +38,14 @@
             "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
             "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
           };
+          hyprland = {
+            default = lib.mkForce [
+              "wlr"
+              "gtk"
+            ];
+            "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+            "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+          };
         };
       };
 
@@ -45,6 +53,7 @@
         [filechooser]
         cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
         default_dir=$HOME
+        env=TERMCMD=ghostty --title=termfilechooser -e
       '';
 
     };

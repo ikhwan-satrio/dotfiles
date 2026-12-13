@@ -7,7 +7,7 @@ in
     inherit system;
     specialArgs = { inherit self inputs system; };
     modules = [
-      self.nixosModules.base
+      self.nixosModules.desktop
       /etc/nixos/hardware-configuration.nix
       {
         networking.hostName = "nixos-wanto";

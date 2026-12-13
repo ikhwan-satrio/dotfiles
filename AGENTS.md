@@ -16,8 +16,8 @@ nix develop
 ## Structure
 
 - **`flake.nix`** — flake-parts entrypoint; imports `modules/` and `hosts/` via import-tree
-- **`modules/`** — shared flake/NixOS modules auto-registered as `flake.nixosModules.*` (`base`, `boot`, `hardware`, ...)
-- **`hosts/<host>/default.nix`** — per-host `flake.nixosConfigurations.<host>`; add a new directory here to add a host
+- **`modules/`** — flake-level config (`parts.nix`, `optimusic.nix`) plus role modules: `modules/desktop/` (`flake.nixosModules.desktop`) and `modules/server/` (`flake.nixosModules.server`), all auto-registered
+- **`hosts/<host>/default.nix`** — per-host `flake.nixosConfigurations.<host>`; imports either the `desktop` or `server` module; add a new directory here to add a host
 - **`home-manager/`** — shared user-level home-manager config and modules (fish, browsers, gtk, xdg, vesktop, vscode, noctalia)
 - **`pkgs/`** — custom package expressions (cockpit-machines, free-download-manager, smooth-scroll)
 - **`config/`** — static dotfiles (kitty, starship, tmux, fastfetch, neofetch) — *not* nix-managed; ~/stow or manual copy

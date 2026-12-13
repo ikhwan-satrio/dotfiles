@@ -1,6 +1,6 @@
 { self, ... }:
 {
-  flake.nixosModules.base =
+  flake.nixosModules.desktop =
     {
       inputs,
       pkgs,
