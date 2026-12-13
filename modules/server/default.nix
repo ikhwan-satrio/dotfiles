@@ -13,7 +13,10 @@
         };
       };
 
-      networking.firewall.allowedTCPPorts = [ 22 ];
+      networking.firewall.allowedTCPPorts = [
+        22
+        2222
+      ];
 
       services.openssh = {
         enable = true;
@@ -53,6 +56,7 @@
         htop
         tmux
         wget
+        neovim
       ];
 
       time.timeZone = "Asia/Jakarta";
