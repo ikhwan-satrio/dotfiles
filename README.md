@@ -37,7 +37,7 @@ nix develop
 
 Because `hosts/` is imported with import-tree, a new host directory is picked up automatically. Paths containing `/_` are ignored by import-tree, so keep non-module files prefixed with `_`.
 
-Each host reads hardware config from `/etc/nixos/hardware-configuration.nix`, so builds must use `--impure`.
+Each host reads hardware config from `/etc/nixos/hardware-configuration.nix`, so builds must use `--impure`. `nixos-server` checks `/mnt/etc/nixos/hardware-configuration.nix` first so it also works from the installer.
 
 ## Key details
 

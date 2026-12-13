@@ -27,7 +27,7 @@ nix develop
 
 - `home-manager.backupFileExtension = "hm-backup"` — existing files get renamed with `.hm-backup` suffix on home-manager apply
 - `modules/` and `hosts/` are imported with import-tree: every `.nix` file below them is auto-imported, and paths containing `/_` are ignored. Prefix non-module files/directories with `_` (e.g. `_hardware-configuration.nix`)
-- Flake requires `--impure` for nixos-rebuild (uses `/etc/nixos/hardware-configuration.nix` + unfree)
+- Flake requires `--impure` for nixos-rebuild (uses `/etc/nixos/hardware-configuration.nix` + unfree); `nixos-server` falls back to `/mnt/etc/nixos/hardware-configuration.nix` first for installer use
 - Gitignore only covers `.git-credentials` and `.gitconfig` — be careful with secrets
 - No tests, no CI, no formatter/lint config in repo
 - `nixpkgs` uses `nixos-unstable` branch; `allowUnfree = true`
