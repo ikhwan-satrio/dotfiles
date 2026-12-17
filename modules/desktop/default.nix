@@ -28,6 +28,7 @@
       imports = [
         inputs.noctalia.nixosModules.default
         inputs.nixos-plymouth.nixosModules.default
+        inputs.edgepad.nixosModules.default
       ]
       ++ modules;
 

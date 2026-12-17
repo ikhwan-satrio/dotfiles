@@ -29,6 +29,8 @@
 
       environment.systemPackages = with pkgs; [
         # Development tools
+        unrar
+        virt-viewer
         openjdk25
         system-config-printer
         comma

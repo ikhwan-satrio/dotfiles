@@ -10,6 +10,7 @@
     }:
     {
       services = {
+        edgepad.enable = true;
         playerctld.enable = true;
 
         autorandr.enable = true;
@@ -28,7 +29,7 @@
         # Display Manager
         displayManager = {
           sddm = {
-            enable = true;
+            enable = false;
             theme = "pixie";
 
             package = pkgs.kdePackages.sddm;
@@ -46,6 +47,7 @@
               };
             };
           };
+          ly.enable = true;
         };
 
         # X Server configuration

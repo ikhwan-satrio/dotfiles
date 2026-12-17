@@ -18,10 +18,8 @@
     ./modules/vesktop.nix
     ./modules/xdg.nix
     ./modules/fuzzel.nix
-    # ./modules/zapfast.nix
+    ./modules/edgepad.nix
     # ./modules/gtk.nix
-    # ./modules/zed.nix
-    # ./modules/git.nix
   ];
 
   home.sessionPath = [
@@ -48,7 +46,6 @@
     yaziPlugins.omni-trash
 
     # Apps
-    rpcs3
     onlyoffice-desktopeditors
     pcsx2
     zapzap
